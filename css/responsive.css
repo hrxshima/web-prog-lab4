@@ -1,3 +1,11 @@
+@media (min-width: 701px) {
+  .current {
+    align-self: stretch;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: 620px;
+  }
+}
+
 @media (max-width: 900px) {
   :root { --gutter: 16px; }
   .desktop { padding-inline: 18px; }
@@ -50,7 +58,7 @@
   .desktop { padding-inline: 10px; }
   .current > .titlebar { gap: 6px; padding-inline: 7px; }
   .refresh { padding-inline: 6px; font-size: 14px; }
-  .forecast-day img { width: 44px; height: 44px; }
+  .forecast-day img { width: 50px; height: 50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

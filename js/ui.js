@@ -74,7 +74,7 @@ function renderForecast(days) {
       measurement.append(element('span', label), ' ', element('span', degrees(value), 'forecast-value'));
       range.append(measurement);
     }
-    card.append(title, date, icon(type.icon, 56), element('p', type.label, 'forecast-condition'), range);
+    card.append(title, date, icon(type.icon, 64), element('p', type.label, 'forecast-condition'), range);
     forecast.append(card);
   }
 }
