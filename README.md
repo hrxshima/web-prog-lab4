@@ -36,7 +36,7 @@ node --test tests/*.test.mjs
 
 - Прогноз и поиск городов предоставляет Open-Meteo. Для некоммерческого использования ключ API не нужен. [Forecast API](https://open-meteo.com/en/docs) · [Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
 - Географические данные для поиска основаны на GeoNames. [GeoNames](https://www.geonames.org/)
-- Шрифты Pixelify Sans и VT323 хранятся локально. Оба распространяются по SIL Open Font License 1.1. В локальной копии Pixelify Sans для букв «О» и «П» добавлены ссылки на латинскую O и греческую Π. [Лицензия Pixelify Sans](assets/fonts/PixelifySans-OFL.txt) · [Лицензия VT323](assets/fonts/VT323-OFL.txt)
+- Интерфейс набран Pixeloid Sans, название WEATHER.EXE — Pixelify Sans, погодные значения — VT323. Шрифты хранятся локально и распространяются по SIL Open Font License 1.1. [Лицензия Pixeloid Sans](assets/fonts/PixeloidSans-OFL.txt) · [Лицензия Pixelify Sans](assets/fonts/PixelifySans-OFL.txt) · [Лицензия VT323](assets/fonts/VT323-OFL.txt)
 - Погодные иконки и пейзажи созданы для проекта. Палитра и размеры окон задаются в `css/styles.css`, а слои сцены и анимации в `css/weather.css`. Чтобы перерисовать PNG-слои, запустите `python3 scripts/draw_landscapes.py` в среде с Pillow.
 
 ## Репозиторий и публикация

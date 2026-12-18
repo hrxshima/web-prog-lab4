@@ -130,7 +130,9 @@ export function showStation(state, { location, weather, message } = {}) {
   date.dateTime = weather.date;
   date.textContent = calendarLabel(weather.date, { ...dayFormat, ...dateFormat });
   byId('weather-icon').src = `./assets/icons/${type.icon}.svg`;
-  byId('temperature-value').textContent = displayNumber.format(weather.current.temperature_2m);
+  const temperature = displayNumber.formatToParts(weather.current.temperature_2m);
+  byId('temperature-value').replaceChildren(...temperature.map(({ type, value }) =>
+    type === 'decimal' ? element('span', value, 'temperature-decimal') : value));
   byId('condition').textContent = type.label;
   byId('updated').textContent = `Обновлено в ${localClock(weather.timezone)} по местному времени`;
   for (const [id, field, suffix] of metrics) {

@@ -6,6 +6,20 @@
 }
 
 @font-face {
+  font-family: "Pixeloid Sans";
+  src: url("../assets/fonts/PixeloidSans.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Pixeloid Sans";
+  src: url("../assets/fonts/PixeloidSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
   font-family: VT323;
   src: url("../assets/fonts/VT323.ttf") format("truetype");
   font-display: swap;
@@ -27,8 +41,8 @@
   --line: #c4cbd0;
   --pale-blue: #e2e9ee;
   --error: #8b3041;
-  --font: Pixelify, VT323, monospace;
-  --system-font: VT323, Pixelify, monospace;
+  --font: "Pixeloid Sans", monospace;
+  --number-font: VT323, "Pixeloid Sans", monospace;
   --max-width: 1160px;
   --gutter: 22px;
   --frame: 4px;
@@ -41,7 +55,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  font: 400 18px/1.2 var(--font);
+  font: 400 17px/1.2 var(--font);
   background: radial-gradient(circle, #19499520 1px, transparent 1.25px) 0 0 / 16px 16px var(--paper);
 }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
@@ -62,13 +76,13 @@ img { image-rendering: pixelated; display: block; flex-shrink: 0; }
   border-bottom: 2px solid var(--blue);
 }
 .brand { display: flex; align-items: center; gap: 15px; }
+.brand h1, #current-title { font-family: Pixelify, monospace; }
 .brand h1 { font-size: clamp(36px, 5vw, 64px); line-height: .95; letter-spacing: -.055em; color: var(--blue); }
 .brand h1 span { color: #426d93; }
 .brand p, .source, .title-note, .footer, .statusbar {
-  font-family: var(--system-font);
-  letter-spacing: .045em;
+  letter-spacing: .025em;
 }
-.brand p { margin-top: 6px; color: var(--muted); font-size: 19px; }
+.brand p { margin-top: 6px; color: var(--muted); font-size: 17px; }
 .source { white-space: nowrap; padding: 7px 10px; border: 1px solid var(--blue); background: var(--surface); text-decoration: none; }
 .source:hover { background: var(--pale-blue); }
 .source span { color: var(--blue); margin-left: 4px; }
@@ -101,7 +115,8 @@ img { image-rendering: pixelated; display: block; flex-shrink: 0; }
   background: var(--blue);
   color: white;
 }
-.titlebar h2 { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 600; }
+.titlebar h2 { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 700; }
+#current-title { font-size: 21px; font-weight: 600; }
 .titlebar img { width: 21px; height: 21px; }
 .title-note { color: #e1edff; font-size: 17px; }
 .button, .refresh {
