@@ -3,6 +3,23 @@ import { currentFields, dailyFields, parseWeather } from './weather.js';
 
 const forecastUrl = 'https://api.open-meteo.com/v1/forecast';
 const searchUrl = 'https://geocoding-api.open-meteo.com/v1/search';
+const russianLetters = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
+const latinLetters = 'a b v g d e yo zh z i y k l m n o p r s t u f h ts ch sh shch - y - e yu ya'.split(' ');
+const englishCityNames = new Map([
+  ['москва', 'Moscow'],
+  ['санкт-петербург', 'Saint Petersburg'],
+  ['париж', 'Paris'],
+  ['токио', 'Tokyo'],
+]);
+
+export function romanizeQuery(query) {
+  const [city, ...qualifiers] = query.toLowerCase().split(',');
+  const romanize = value => value.replace(/[а-яё]/g, letter => {
+    const latin = latinLetters[russianLetters.indexOf(letter)];
+    return latin === '-' ? '' : latin;
+  });
+  return [englishCityNames.get(city.trim()) ?? romanize(city), ...qualifiers.map(romanize)].join(',');
+}
 
 class ApiError extends Error {
   constructor(kind) {
@@ -50,17 +67,27 @@ export async function fetchWeather({ latitude, longitude }, signal) {
   return forecast;
 }
 
-export async function searchCities(name, signal) {
+async function findCities(name, signal) {
   const data = await requestJson(searchUrl, { name, count: '8', language: 'en', format: 'json' }, signal);
   if (!data || typeof data !== 'object' || Array.isArray(data) || data.error
     || ('results' in data && !Array.isArray(data.results))) throw new ApiError('invalid');
 
-  const locations = (data.results ?? []).map(result => normalizeLocation({
+  const places = (data.results ?? []).filter(result => {
+    return typeof result?.feature_code !== 'string' || result.feature_code.startsWith('PPL');
+  });
+  const locations = places.map(result => normalizeLocation({
     ...result,
     region: result?.admin1,
   }));
   if (locations.some(location => !location || typeof location.id !== 'number')) throw new ApiError('invalid');
   return locations;
+}
+
+export async function searchCities(name, signal) {
+  const locations = await findCities(name, signal);
+  if (locations.length || !/[а-яё]/i.test(name)) return locations;
+  const romanized = romanizeQuery(name);
+  return romanized.trim().length >= 2 ? findCities(romanized, signal) : [];
 }
 
 export function requestError(error, subject) {

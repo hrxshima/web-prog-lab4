@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { romanizeQuery } from '../js/api.js';
 import { calendarLabel, localClock, parseWeather, weatherType } from '../js/weather.js';
 import { DEVICE_ID, normalizeLocation, readState, STORAGE_KEY, writeState } from '../js/storage.js';
 
@@ -79,4 +80,11 @@ test('Corrupt or blocked storage cannot prevent startup or location changes', ()
   assert.deepEqual(readState({ getItem: () => '{' }), empty);
   assert.deepEqual(readState(blocked), empty);
   assert.doesNotThrow(() => writeState(empty, blocked));
+});
+
+test('Russian queries fall back to common English names and transliteration', () => {
+  assert.equal(romanizeQuery('Хельсинки'), 'helsinki');
+  assert.equal(romanizeQuery('Москва'), 'Moscow');
+  assert.equal(romanizeQuery('Санкт-Петербург'), 'Saint Petersburg');
+  assert.equal(romanizeQuery('Токио, Japan'), 'Tokyo, japan');
 });
