@@ -147,6 +147,7 @@
 .forecast-day { padding: 10px; background: #f6f3e7; border: 1px solid var(--line); display: grid; grid-template-rows: auto auto 50px 1fr auto; justify-items: center; text-align: center; overflow-wrap: anywhere; }
 .forecast-day:first-child { border-color: var(--blue); background: #e8eef0; }
 .forecast-day h3 { font-size: 20px; color: var(--blue-deep); }
+.forecast-day h3::first-letter { text-transform: uppercase; }
 .forecast-day time { font: 17px var(--system-font); color: var(--muted); }
 .forecast-day img { align-self: center; }
 .forecast-condition { font-size: 17px; }

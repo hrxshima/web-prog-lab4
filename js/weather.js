@@ -1,33 +1,33 @@
 const codes = {
-  0: ['Clear sky', 'sun', 'clear'],
-  1: ['Mainly clear', 'sun', 'clear'],
-  2: ['Partly cloudy', 'partly', 'partly'],
-  3: ['Overcast', 'cloud', 'overcast'],
-  45: ['Fog', 'fog', 'fog'],
-  48: ['Rime fog', 'fog', 'fog'],
-  51: ['Light drizzle', 'rain', 'rain'],
-  53: ['Moderate drizzle', 'rain', 'rain'],
-  55: ['Dense drizzle', 'rain', 'rain'],
-  56: ['Light freezing drizzle', 'rain', 'rain'],
-  57: ['Dense freezing drizzle', 'rain', 'rain'],
-  61: ['Light rain', 'rain', 'rain'],
-  63: ['Moderate rain', 'rain', 'rain'],
-  65: ['Heavy rain', 'showers', 'rain'],
-  66: ['Light freezing rain', 'rain', 'rain'],
-  67: ['Heavy freezing rain', 'showers', 'rain'],
-  71: ['Light snowfall', 'snow', 'snow'],
-  73: ['Moderate snowfall', 'snow', 'snow'],
-  75: ['Heavy snowfall', 'snow', 'snow'],
-  77: ['Snow grains', 'snow', 'snow'],
-  80: ['Light rain showers', 'showers', 'rain'],
-  81: ['Moderate rain showers', 'showers', 'rain'],
-  82: ['Heavy rain showers', 'showers', 'rain'],
-  85: ['Light snow showers', 'snow', 'snow'],
-  86: ['Heavy snow showers', 'snow', 'snow'],
-  95: ['Thunderstorm', 'storm', 'storm'],
-  96: ['Thunderstorm with light hail', 'storm', 'storm'],
-  97: ['Heavy thunderstorm', 'storm', 'storm'],
-  99: ['Thunderstorm with heavy hail', 'storm', 'storm'],
+  0: ['Ясно', 'sun', 'clear'],
+  1: ['Преимущественно ясно', 'sun', 'clear'],
+  2: ['Переменная облачность', 'partly', 'partly'],
+  3: ['Пасмурно', 'cloud', 'overcast'],
+  45: ['Туман', 'fog', 'fog'],
+  48: ['Туман с изморозью', 'fog', 'fog'],
+  51: ['Слабая морось', 'rain', 'rain'],
+  53: ['Умеренная морось', 'rain', 'rain'],
+  55: ['Сильная морось', 'rain', 'rain'],
+  56: ['Слабая ледяная морось', 'rain', 'rain'],
+  57: ['Сильная ледяная морось', 'rain', 'rain'],
+  61: ['Небольшой дождь', 'rain', 'rain'],
+  63: ['Умеренный дождь', 'rain', 'rain'],
+  65: ['Сильный дождь', 'showers', 'rain'],
+  66: ['Слабый ледяной дождь', 'rain', 'rain'],
+  67: ['Сильный ледяной дождь', 'showers', 'rain'],
+  71: ['Небольшой снег', 'snow', 'snow'],
+  73: ['Умеренный снег', 'snow', 'snow'],
+  75: ['Сильный снег', 'snow', 'snow'],
+  77: ['Снежные зёрна', 'snow', 'snow'],
+  80: ['Слабый ливень', 'showers', 'rain'],
+  81: ['Умеренный ливень', 'showers', 'rain'],
+  82: ['Сильный ливень', 'showers', 'rain'],
+  85: ['Слабый снежный заряд', 'snow', 'snow'],
+  86: ['Сильный снежный заряд', 'snow', 'snow'],
+  95: ['Гроза', 'storm', 'storm'],
+  96: ['Гроза с мелким градом', 'storm', 'storm'],
+  97: ['Сильная гроза', 'storm', 'storm'],
+  99: ['Гроза с крупным градом', 'storm', 'storm'],
 };
 const nightIcons = { sun: 'moon', partly: 'partly-night' };
 
@@ -38,7 +38,7 @@ export const currentFields = [
 export const dailyFields = ['weather_code', 'temperature_2m_max', 'temperature_2m_min'];
 
 export function weatherType(code, isDay = true) {
-  const [label, icon, scene] = codes[code] ?? ['Unknown conditions', 'cloud', 'overcast'];
+  const [label, icon, scene] = codes[code] ?? ['Погодные условия неизвестны', 'cloud', 'overcast'];
   return { label, icon: isDay ? icon : nightIcons[icon] ?? icon, scene };
 }
 
@@ -51,7 +51,7 @@ function isDate(value) {
 function isTimeZone(value) {
   if (typeof value !== 'string' || !value) return false;
   try {
-    new Intl.DateTimeFormat('en', { timeZone: value });
+    new Intl.DateTimeFormat('ru-RU', { timeZone: value });
     return true;
   } catch {
     return false;
@@ -86,9 +86,9 @@ export function parseWeather(data) {
 
 // The daily timestamps are calendar dates local to the forecast location.
 export function calendarLabel(date, options) {
-  return new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'));
+  return new Intl.DateTimeFormat('ru-RU', { ...options, timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'));
 }
 
 export function localClock(timezone, instant = new Date()) {
-  return new Intl.DateTimeFormat('en-GB', { timeZone: timezone, hour: '2-digit', minute: '2-digit' }).format(instant);
+  return new Intl.DateTimeFormat('ru-RU', { timeZone: timezone, hour: '2-digit', minute: '2-digit' }).format(instant);
 }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2efe5">
-  <meta name="description" content="A pixel-art weather station with local conditions and a three-day forecast.">
+  <meta name="description" content="Пиксельная метеостанция с текущей погодой и прогнозом на три дня.">
   <title>WEATHER.EXE</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
@@ -19,17 +19,17 @@
         <img src="./assets/favicon.svg" width="62" height="62" alt="">
         <div>
           <h1>WEATHER<span>.EXE</span></h1>
-          <p>YOUR PERSONAL WEATHER STATION</p>
+          <p>Твоя персональная метеостанция</p>
         </div>
       </div>
-      <a class="source" href="https://open-meteo.com/">DATA BY OPEN-METEO <span aria-hidden="true">↗</span></a>
+      <a class="source" href="https://open-meteo.com/">Данные Open-Meteo <span aria-hidden="true">↗</span></a>
     </header>
 
     <div class="workspace">
       <section class="window current" aria-labelledby="current-title">
         <div class="titlebar">
           <h2 id="current-title"><img src="./assets/icons/screen.svg" alt=""> WEATHER.EXE</h2>
-          <button id="refresh" class="refresh" type="button" disabled><img src="./assets/icons/refresh.svg" alt=""> Refresh</button>
+          <button id="refresh" class="refresh" type="button" disabled><img src="./assets/icons/refresh.svg" alt=""> Обновить</button>
         </div>
         <div id="landscape" class="landscape" data-scene="clear" aria-hidden="true">
           <div class="sky-object"></div>
@@ -44,75 +44,75 @@
           </div>
           <div class="reading-measure">
             <img id="weather-icon" width="72" height="72" alt="">
-            <p id="temperature" class="temperature"><span id="temperature-value"></span><span class="temperature-unit">°C</span></p>
+            <p id="temperature" class="temperature"><span id="temperature-value"></span><span class="temperature-unit">°С</span></p>
           </div>
           <p id="condition"></p>
         </div>
         <div id="onboarding" class="onboarding">
-          <h3>Local weather</h3>
-          <p>Choose a city to see its forecast.</p>
-          <button type="button" class="button primary" id="start-search">Find a city <span aria-hidden="true">→</span></button>
+          <h3>Погода в твоём городе</h3>
+          <p>Выбери город, чтобы узнать прогноз.</p>
+          <button type="button" class="button primary" id="start-search">Найти город <span aria-hidden="true">→</span></button>
         </div>
         <div id="weather-overlay" class="weather-overlay" hidden>
           <p id="overlay-title" class="overlay-title"></p>
           <div id="progress" class="progress" aria-hidden="true"></div>
           <p id="overlay-message"></p>
-          <button class="button" id="retry-weather" type="button" hidden>Retry</button>
+          <button class="button" id="retry-weather" type="button" hidden>Повторить</button>
         </div>
         <div class="statusbar">
-          <p id="station-status" role="status"><span class="indicator"></span><span id="status-text">Waiting for location</span></p>
+          <p id="station-status" role="status"><span class="indicator"></span><span id="status-text">Ожидание выбора города</span></p>
           <p id="updated" hidden></p>
         </div>
       </section>
 
       <section class="window locations" aria-labelledby="locations-title">
         <div class="titlebar">
-          <h2 id="locations-title"><img src="./assets/icons/folder.svg" alt=""> Locations</h2>
+          <h2 id="locations-title"><img src="./assets/icons/folder.svg" alt=""> Мои города</h2>
         </div>
         <div class="sidebar-body">
-          <ul id="saved-cities" class="saved-list" aria-label="Saved locations"></ul>
-          <p id="empty-locations" class="empty-locations">No saved locations</p>
-          <button id="open-search" type="button" class="button primary" aria-expanded="true" aria-controls="city-form"><span aria-hidden="true">+</span> Add city</button>
+          <ul id="saved-cities" class="saved-list" aria-label="Сохранённые города"></ul>
+          <p id="empty-locations" class="empty-locations">Нет сохранённых городов</p>
+          <button id="open-search" type="button" class="button primary" aria-expanded="true" aria-controls="city-form"><span aria-hidden="true">+</span> Добавить город</button>
           <form id="city-form" class="city-form" novalidate>
-            <label for="city-input">Search for a city</label>
-            <input id="city-input" class="city-input" name="city" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="e.g. Helsinki" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-describedby="search-message">
-            <ul id="search-results" class="search-results" role="listbox" aria-label="Matching locations" hidden></ul>
+            <label for="city-input">Поиск города</label>
+            <input id="city-input" class="city-input" name="city" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Например, Хельсинки" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-describedby="search-message">
+            <ul id="search-results" class="search-results" role="listbox" aria-label="Найденные города" hidden></ul>
             <p id="search-message" class="search-message" role="status" hidden></p>
-            <button type="button" class="button" id="retry-search" hidden>Retry search</button>
+            <button type="button" class="button" id="retry-search" hidden>Повторить поиск</button>
           </form>
-          <button id="locate" type="button" class="locate"><img src="./assets/icons/pin.svg" alt=""> Use my location</button>
+          <button id="locate" type="button" class="locate"><img src="./assets/icons/pin.svg" alt=""> Определить местоположение</button>
           <p id="location-message" class="location-message" role="status" hidden></p>
         </div>
       </section>
 
       <section class="window forecast" aria-labelledby="forecast-title">
         <div class="titlebar">
-          <h2 id="forecast-title"><img src="./assets/icons/calendar.svg" alt=""> Forecast</h2>
-          <span class="title-note">3 DAYS</span>
+          <h2 id="forecast-title"><img src="./assets/icons/calendar.svg" alt=""> Прогноз погоды</h2>
+          <span class="title-note">3 дня</span>
         </div>
         <div id="forecast-grid" class="forecast-grid">
-          <p id="forecast-empty" class="forecast-empty">Your three-day forecast will appear here.</p>
+          <p id="forecast-empty" class="forecast-empty">Здесь появится прогноз на три дня.</p>
         </div>
       </section>
 
       <section class="window details" aria-labelledby="details-title">
         <div class="titlebar">
-          <h2 id="details-title"><img src="./assets/icons/sliders.svg" alt=""> Weather details</h2>
+          <h2 id="details-title"><img src="./assets/icons/sliders.svg" alt=""> Подробности</h2>
         </div>
         <dl class="metrics">
-          <div><dt><img src="./assets/icons/temperature.svg" alt="">Feels like</dt><dd id="feels-like">—</dd></div>
-          <div><dt><img src="./assets/icons/humidity.svg" alt="">Humidity</dt><dd id="humidity">—</dd></div>
-          <div><dt><img src="./assets/icons/wind.svg" alt="">Wind</dt><dd id="wind">—</dd></div>
-          <div><dt><img src="./assets/icons/rain.svg" alt="">Precipitation</dt><dd id="precipitation">—</dd></div>
+          <div><dt><img src="./assets/icons/temperature.svg" alt="">Ощущается как</dt><dd id="feels-like">—</dd></div>
+          <div><dt><img src="./assets/icons/humidity.svg" alt="">Влажность</dt><dd id="humidity">—</dd></div>
+          <div><dt><img src="./assets/icons/wind.svg" alt="">Ветер</dt><dd id="wind">—</dd></div>
+          <div><dt><img src="./assets/icons/rain.svg" alt="">Осадки</dt><dd id="precipitation">—</dd></div>
         </dl>
       </section>
     </div>
 
     <footer class="footer">
-      <a href="https://www.geonames.org/">Location data from GeoNames</a>
-      <span>WEATHER.EXE <span class="footer-dot" aria-hidden="true"></span> °C / km/h</span>
+      <a href="https://www.geonames.org/">Данные о городах от GeoNames</a>
+      <span>WEATHER.EXE <span class="footer-dot" aria-hidden="true"></span> °С / км/ч</span>
     </footer>
-    <noscript><p class="noscript">Enable JavaScript to search for cities and load forecasts.</p></noscript>
+    <noscript><p class="noscript">Включи JavaScript для поиска городов и загрузки прогноза.</p></noscript>
   </main>
 </body>
 </html>

@@ -37,7 +37,7 @@ export function renderLocations(locations, selectedId, onSelect, onRemove) {
 
     const remove = element('button', '×', 'remove-city');
     remove.type = 'button';
-    remove.setAttribute('aria-label', `Remove ${location.name}`);
+    remove.setAttribute('aria-label', `Удалить «${location.name}»`);
     remove.addEventListener('click', () => onRemove(location.id));
     row.append(select, remove);
     return row;
@@ -48,12 +48,12 @@ export function renderLocations(locations, selectedId, onSelect, onRemove) {
 }
 
 const metrics = [
-  ['feels-like', 'apparent_temperature', '°C'], ['humidity', 'relative_humidity_2m', '%'],
-  ['wind', 'wind_speed_10m', ' km/h'], ['precipitation', 'precipitation', ' mm'],
+  ['feels-like', 'apparent_temperature', '\u00a0°С'], ['humidity', 'relative_humidity_2m', '\u00a0%'],
+  ['wind', 'wind_speed_10m', '\u00a0км/ч'], ['precipitation', 'precipitation', '\u00a0мм'],
 ];
 const dayFormat = { weekday: 'long' };
 const dateFormat = { day: 'numeric', month: 'short' };
-const displayNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const displayNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const degrees = value => `${displayNumber.format(value)}°`;
 
 function renderForecast(days) {
@@ -65,11 +65,11 @@ function renderForecast(days) {
   for (const [index, day] of days.entries()) {
     const card = element('article', '', 'forecast-day');
     const title = element('h3', calendarLabel(day.date, dayFormat));
-    const date = element('time', `${index === 0 ? 'Today · ' : ''}${calendarLabel(day.date, dateFormat)}`);
+    const date = element('time', `${index === 0 ? 'Сегодня · ' : ''}${calendarLabel(day.date, dateFormat)}`);
     date.dateTime = day.date;
     const type = weatherType(day.code);
     const range = element('p', '', 'forecast-range');
-    for (const [label, value] of [['Low', day.low], ['High', day.high]]) {
+    for (const [label, value] of [['Мин.', day.low], ['Макс.', day.high]]) {
       const measurement = element('span');
       measurement.append(element('span', label), ' ', element('span', degrees(value), 'forecast-value'));
       range.append(measurement);
@@ -85,9 +85,9 @@ export function showStation(state, { location, weather, message } = {}) {
   const failed = state === 'error';
   const overlay = pending || failed;
   const title = {
-    loading: 'Loading weather...',
-    detecting: 'Detecting location...',
-    error: 'Warning',
+    loading: 'Загружаем прогноз…',
+    detecting: 'Определяем местоположение…',
+    error: 'Ошибка',
   }[state];
 
   document.querySelector('.current').dataset.state = state;
@@ -101,13 +101,13 @@ export function showStation(state, { location, weather, message } = {}) {
   byId('retry-weather').hidden = !failed;
   byId('forecast-grid').setAttribute('aria-busy', String(state === 'loading'));
   byId('forecast-empty').textContent = {
-    loading: 'Loading the three-day forecast...',
-    error: 'Forecast unavailable.',
-  }[state] ?? 'Your three-day forecast will appear here.';
+    loading: 'Загружаем прогноз на три дня…',
+    error: 'Прогноз недоступен.',
+  }[state] ?? 'Здесь появится прогноз на три дня.';
   byId('status-text').textContent = {
-    idle: 'Waiting for location',
-    success: weather && `Weather ready for ${location.name}`,
-    error: `Warning. ${message}`,
+    idle: 'Ожидание выбора города',
+    success: location && `Прогноз загружен · ${location.name}`,
+    error: `Ошибка. ${message}`,
   }[state] ?? title;
   byId('updated').hidden = !success;
 
@@ -132,7 +132,7 @@ export function showStation(state, { location, weather, message } = {}) {
   byId('weather-icon').src = `./assets/icons/${type.icon}.svg`;
   byId('temperature-value').textContent = displayNumber.format(weather.current.temperature_2m);
   byId('condition').textContent = type.label;
-  byId('updated').textContent = `Updated ${localClock(weather.timezone)} local time`;
+  byId('updated').textContent = `Обновлено в ${localClock(weather.timezone)} по местному времени`;
   for (const [id, field, suffix] of metrics) {
     byId(id).replaceChildren(element('span', displayNumber.format(weather.current[field]), 'metric-value'), suffix);
   }

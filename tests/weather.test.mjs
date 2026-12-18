@@ -17,12 +17,12 @@ test('WMO codes cover each documented condition and fall back safely', () => {
   for (const [scene, codes] of Object.entries(groups)) {
     for (const code of codes) {
       assert.equal(weatherType(code).scene, scene, `WMO ${code}`);
-      assert.notEqual(weatherType(code).label, 'Unknown conditions');
+      assert.notEqual(weatherType(code).label, 'Погодные условия неизвестны');
     }
   }
   assert.equal(weatherType(0, false).icon, 'moon');
   assert.equal(weatherType(2, false).icon, 'partly-night');
-  assert.deepEqual(weatherType(999), { label: 'Unknown conditions', icon: 'cloud', scene: 'overcast' });
+  assert.deepEqual(weatherType(999), { label: 'Погодные условия неизвестны', icon: 'cloud', scene: 'overcast' });
 });
 
 test('Forecast validates the response and preserves zero and negative values', () => {
@@ -47,7 +47,7 @@ test('Forecast validates the response and preserves zero and negative values', (
 });
 
 test('Date labels preserve the city calendar and update time uses its time zone', () => {
-  assert.equal(calendarLabel('2026-12-18', { weekday: 'long' }), 'Friday');
+  assert.equal(calendarLabel('2026-12-18', { weekday: 'long' }), 'пятница');
   const instant = new Date('2026-12-18T23:10:00Z');
   assert.equal(localClock('Asia/Tokyo', instant), '08:10');
   assert.equal(localClock('America/New_York', instant), '18:10');
@@ -59,7 +59,7 @@ test('Locations validate IDs and coordinates and keep same-name cities with dist
   const device = { ...paris, id: DEVICE_ID };
   assert.equal(normalizeLocation({ ...paris, latitude: 91 }), null);
   assert.equal(normalizeLocation({ ...paris, id: 'Paris' }), null);
-  assert.equal(normalizeLocation(device).name, 'Current location');
+  assert.equal(normalizeLocation(device).name, 'Моё местоположение');
   const storage = {
     getItem: key => {
       assert.equal(key, STORAGE_KEY);

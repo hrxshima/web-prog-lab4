@@ -64,7 +64,7 @@ async function loadWeather() {
     if (!controller.signal.aborted) showStation('success', { location, weather });
   } catch (error) {
     if (!controller.signal.aborted) {
-      showStation('error', { location, message: requestError(error, 'weather') });
+      showStation('error', { location, message: requestError(error, 'прогнозов') });
     }
   } finally {
     if (weatherRequest?.controller === controller) weatherRequest = undefined;
@@ -76,7 +76,7 @@ async function useLocation() {
   locate.disabled = true;
   locationMessage.hidden = false;
   locationMessage.classList.remove('warning');
-  locationMessage.textContent = 'Detecting location...';
+  locationMessage.textContent = 'Определяем местоположение…';
   if (!cities.selected) showStation('detecting');
 
   try {

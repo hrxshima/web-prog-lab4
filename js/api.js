@@ -68,7 +68,7 @@ export async function fetchWeather({ latitude, longitude }, signal) {
 }
 
 async function findCities(name, signal) {
-  const data = await requestJson(searchUrl, { name, count: '8', language: 'en', format: 'json' }, signal);
+  const data = await requestJson(searchUrl, { name, count: '8', language: 'ru', format: 'json' }, signal);
   if (!data || typeof data !== 'object' || Array.isArray(data) || data.error
     || ('results' in data && !Array.isArray(data.results))) throw new ApiError('invalid');
 
@@ -91,11 +91,11 @@ export async function searchCities(name, signal) {
 }
 
 export function requestError(error, subject) {
-  if (navigator.onLine === false) return 'You appear to be offline. Check your internet connection and try again.';
+  if (navigator.onLine === false) return 'Нет подключения к интернету. Проверь соединение и попробуй снова.';
   switch (error.kind) {
-    case 'http': return `The ${subject} service returned an error. Try again shortly.`;
-    case 'timeout': return `The ${subject} request timed out. Try again.`;
-    case 'invalid': return `The ${subject} service returned incomplete or invalid data.`;
-    default: return `Could not reach the ${subject} service. Check your connection and try again.`;
+    case 'http': return `Сервис ${subject} вернул ошибку. Попробуй чуть позже.`;
+    case 'timeout': return `Сервис ${subject} не ответил вовремя. Попробуй снова.`;
+    case 'invalid': return `Сервис ${subject} вернул неполные или некорректные данные.`;
+    default: return `Не удалось связаться с сервисом. Проверь подключение и попробуй снова.`;
   }
 }

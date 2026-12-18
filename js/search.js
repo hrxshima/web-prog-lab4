@@ -72,7 +72,7 @@ export function setupSearch(onChoose) {
     if (onChoose(location)) close();
     else {
       setExpanded(false);
-      setMessage('This city is already saved.', 'warning');
+      setMessage('Этот город уже добавлен.', 'warning');
     }
   }
 
@@ -100,21 +100,21 @@ export function setupSearch(onChoose) {
   async function search(query) {
     const controller = new AbortController();
     request = controller;
-    setMessage('Searching cities...', 'busy');
+    setMessage('Ищем города…', 'busy');
 
     try {
       const matches = await searchCities(query, controller.signal);
       if (controller.signal.aborted) return;
       suggestions = matches;
-      if (!matches.length) setMessage('No cities found. Try a different name.', 'warning');
+      if (!matches.length) setMessage('Города не найдены. Попробуй другое название.', 'warning');
       else {
         renderSuggestions();
-        setMessage(`${matches.length} ${matches.length === 1 ? 'match' : 'matches'} found. Choose a city.`);
+        setMessage(`Результатов: ${matches.length}. Выбери город из списка.`);
       }
     } catch (error) {
       if (controller.signal.aborted) return;
       retry.hidden = false;
-      setMessage(requestError(error, 'city search'), 'warning');
+      setMessage(requestError(error, 'поиска городов'), 'warning');
     } finally {
       if (request === controller) request = undefined;
     }
@@ -123,8 +123,8 @@ export function setupSearch(onChoose) {
   function handleInput(wait = 300) {
     cancelSearch();
     const query = input.value.trim();
-    if (!query) setMessage('Enter a city name.', 'warning');
-    else if (query.length < 2) setMessage('Enter at least two characters.', 'warning');
+    if (!query) setMessage('Введи название города.', 'warning');
+    else if (query.length < 2) setMessage('Введи не менее двух символов.', 'warning');
     else {
       setMessage();
       delay = setTimeout(() => search(query), wait);
@@ -165,7 +165,7 @@ export function setupSearch(onChoose) {
       setExpanded(true);
       setActive(0);
     } else if (input.value.trim().length < 2) handleInput();
-    else if (!message.textContent) setMessage('Select a city from the search results.');
+    else if (!message.textContent) setMessage('Выбери город из результатов поиска.');
   });
 
   form.addEventListener('focusout', event => {

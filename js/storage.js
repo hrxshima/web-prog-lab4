@@ -1,5 +1,6 @@
 export const STORAGE_KEY = 'weather-exe.locations.v1';
 export const DEVICE_ID = 'current-location';
+export const DEVICE_NAME = 'Моё местоположение';
 
 export function normalizeLocation(value) {
   if (!value || typeof value !== 'object') return null;
@@ -11,7 +12,7 @@ export function normalizeLocation(value) {
 
   return {
     id,
-    name: id === DEVICE_ID ? 'Current location' : name.trim(),
+    name: id === DEVICE_ID ? DEVICE_NAME : name.trim(),
     latitude,
     longitude,
     region: typeof region === 'string' ? region.trim() : '',
