@@ -13,6 +13,7 @@ let selectionVersion = 0;
 const search = setupSearch(location => {
   if (!cities.add(location)) return false;
   selectionVersion += 1;
+  if (!locate.disabled) locationMessage.hidden = true;
   renderList();
   byId(`select-${location.id}`).focus();
   loadWeather();

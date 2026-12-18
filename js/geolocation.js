@@ -3,7 +3,7 @@ import { DEVICE_ID, normalizeLocation } from './storage.js';
 export function detectLocation() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error('Geolocation is unavailable. You can search for a city below.'));
+      reject(new Error('Geolocation is unavailable. You can search for a city.'));
       return;
     }
 
@@ -16,7 +16,7 @@ export function detectLocation() {
         2: 'Your location could not be determined.',
         3: 'Location detection timed out.',
       };
-      reject(new Error((reasons[error?.code] ?? reasons[2]) + ' You can search for a city below.'));
+      reject(new Error((reasons[error?.code] ?? reasons[2]) + ' You can search for a city.'));
     }
 
     try {
