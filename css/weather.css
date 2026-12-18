@@ -146,7 +146,7 @@
 
 .forecast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; gap: 10px; }
 .forecast-empty { grid-column: 1 / -1; color: var(--muted); min-height: 128px; display: grid; align-items: center; text-align: center; padding: 10px; background: #f5f2e7; border: 1px dashed #9baac0; }
-.forecast-day { padding: 10px; background: #f6f3e7; border: 1px solid var(--line); display: grid; grid-template-rows: auto auto 50px 1fr auto; justify-items: center; text-align: center; overflow-wrap: anywhere; }
+.forecast-day { padding: 10px; background: #f6f3e7; border: 1px solid var(--line); display: grid; grid-template-rows: auto auto 62px 1fr auto; justify-items: center; text-align: center; overflow-wrap: anywhere; }
 .forecast-day:first-child { border-color: var(--blue); background: #e8eef0; }
 .forecast-day h3 { font-size: 20px; color: var(--blue-deep); }
 .forecast-day h3::first-letter { text-transform: uppercase; }

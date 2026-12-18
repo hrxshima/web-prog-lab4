@@ -74,12 +74,13 @@ function renderForecast(days) {
       measurement.append(element('span', label), ' ', element('span', degrees(value), 'forecast-value'));
       range.append(measurement);
     }
-    card.append(title, date, icon(type.icon, 44), element('p', type.label, 'forecast-condition'), range);
+    card.append(title, date, icon(type.icon, 56), element('p', type.label, 'forecast-condition'), range);
     forecast.append(card);
   }
 }
 
 export function showStation(state, { location, weather, message } = {}) {
+  const locationName = location?.id === DEVICE_ID ? 'Текущая локация' : location?.name;
   const pending = state === 'loading' || state === 'detecting';
   const success = state === 'success';
   const failed = state === 'error';
@@ -96,7 +97,7 @@ export function showStation(state, { location, weather, message } = {}) {
   byId('reading').hidden = !success;
   byId('weather-overlay').hidden = !overlay;
   byId('overlay-title').textContent = title ?? '';
-  byId('overlay-message').textContent = message ?? (location && overlay ? location.name : '');
+  byId('overlay-message').textContent = message ?? (overlay ? locationName ?? '' : '');
   byId('progress').hidden = !pending;
   byId('retry-weather').hidden = !failed;
   byId('forecast-grid').setAttribute('aria-busy', String(state === 'loading'));
@@ -106,7 +107,7 @@ export function showStation(state, { location, weather, message } = {}) {
   }[state] ?? 'Здесь появится прогноз на три дня.';
   byId('status-text').textContent = {
     idle: 'Ожидание выбора города',
-    success: location && `Прогноз загружен · ${location.name}`,
+    success: locationName && `Прогноз загружен · ${locationName}`,
     error: `Ошибка. ${message}`,
   }[state] ?? title;
   byId('updated').hidden = !success;
@@ -125,7 +126,7 @@ export function showStation(state, { location, weather, message } = {}) {
   landscape.dataset.scene = type.scene;
   landscape.toggleAttribute('data-night', !isDay);
 
-  byId('weather-city').textContent = location.name;
+  byId('weather-city').textContent = locationName;
   const date = byId('weather-date');
   date.dateTime = weather.date;
   date.textContent = calendarLabel(weather.date, { ...dayFormat, ...dateFormat });
