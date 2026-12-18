@@ -159,3 +159,4 @@ img { image-rendering: pixelated; display: block; flex-shrink: 0; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; margin-top: 22px; border-top: 1px solid var(--line); font-size: 17px; color: var(--muted); }
 .footer-dot { display: inline-block; vertical-align: middle; width: 5px; height: 5px; background: var(--green); }
 .noscript { padding: 12px; background: var(--surface); }
+.saved-subtitle { display: block; color: var(--muted); line-height: 1.1; }
