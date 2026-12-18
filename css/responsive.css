@@ -23,8 +23,9 @@
   .sky-object { width: 22%; right: 12%; }
   .reading, .onboarding, .weather-overlay { margin: 14px; padding: 12px; }
   .reading h3, .onboarding h3 { font-size: 25px; }
-  .reading-measure img { width: 48px; height: 48px; }
-  .reading { min-width: min(180px, calc(100% - 28px)); }
+  .reading-measure img { width: 56px; height: 56px; }
+  .temperature { font-size: clamp(60px, 17.5vw, 76px); gap: 6px; }
+  .reading { min-width: min(180px, calc(100% - 28px)); max-width: min(390px, calc(100% - 28px)); }
   .overlay-title { margin: -12px -12px 10px; }
   .refresh { min-height: 40px; }
   .footer { flex-wrap: wrap; margin-top: 16px; }

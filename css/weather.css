@@ -96,7 +96,14 @@
 .reading h3, .onboarding h3 { font-size: 30px; line-height: 1; overflow-wrap: anywhere; }
 .reading time { display: block; margin-top: 5px; font: 20px var(--system-font); color: var(--muted); }
 .reading-measure { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
-.temperature { font-size: clamp(42px, 7vw, 68px); line-height: 1; letter-spacing: -.05em; }
+.temperature {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: clamp(76px, 11vw, 96px)/.9 var(--system-font);
+  white-space: nowrap;
+}
+.temperature-unit { font-size: .37em; }
 #condition { font-size: 20px; }
 .onboarding { margin-top: 28px; }
 .onboarding p { margin: 7px 0 13px; }
@@ -144,7 +151,15 @@
 .forecast-day img { align-self: center; }
 .forecast-condition { font-size: 17px; }
 .forecast-range { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 10px; margin-top: 7px; font: 18px var(--system-font); color: var(--blue-deep); }
-.forecast-range span:first-child { color: var(--muted); }
+.forecast-range > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+.forecast-range > span:first-child { color: var(--muted); }
+.forecast-value, .metric-value { font-size: 26px; line-height: 1; white-space: nowrap; }
 
 .metrics { padding: 7px 13px; }
 .metrics > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 43px; padding: 5px 1px; border-bottom: 1px dashed var(--line); }

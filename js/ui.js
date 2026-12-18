@@ -69,7 +69,11 @@ function renderForecast(days) {
     date.dateTime = day.date;
     const type = weatherType(day.code);
     const range = element('p', '', 'forecast-range');
-    range.append(element('span', `Low ${degrees(day.low)}`), element('span', `High ${degrees(day.high)}`));
+    for (const [label, value] of [['Low', day.low], ['High', day.high]]) {
+      const measurement = element('span');
+      measurement.append(element('span', label), ' ', element('span', degrees(value), 'forecast-value'));
+      range.append(measurement);
+    }
     card.append(title, date, icon(type.icon, 44), element('p', type.label, 'forecast-condition'), range);
     forecast.append(card);
   }
@@ -126,11 +130,11 @@ export function showStation(state, { location, weather, message } = {}) {
   date.dateTime = weather.date;
   date.textContent = calendarLabel(weather.date, { ...dayFormat, ...dateFormat });
   byId('weather-icon').src = `./assets/icons/${type.icon}.svg`;
-  byId('temperature').textContent = degrees(weather.current.temperature_2m) + 'C';
+  byId('temperature-value').textContent = displayNumber.format(weather.current.temperature_2m);
   byId('condition').textContent = type.label;
   byId('updated').textContent = `Updated ${localClock(weather.timezone)} local time`;
   for (const [id, field, suffix] of metrics) {
-    byId(id).textContent = displayNumber.format(weather.current[field]) + suffix;
+    byId(id).replaceChildren(element('span', displayNumber.format(weather.current[field]), 'metric-value'), suffix);
   }
   renderForecast(weather.forecast);
 }
