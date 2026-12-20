@@ -11,7 +11,8 @@
   .desktop { padding-inline: 18px; }
   .workspace { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
   .landscape { min-height: 311px; }
-  .forecast-grid { padding: 8px; gap: 7px; }
+  .statusbar { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, 1.2em); }
+  .forecast-grid { padding: 8px; gap: 7px; grid-auto-rows: minmax(220px, auto); }
   .forecast-day { padding-inline: 5px; }
 }
 
@@ -36,7 +37,8 @@
   .reading { min-width: min(180px, calc(100% - 28px)); max-width: min(390px, calc(100% - 28px)); }
   .overlay-title { margin: -12px -12px 10px; }
   .refresh { min-height: 40px; }
-  .forecast-grid { grid-template-columns: minmax(0, 1fr); }
+  .forecast-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(138px, auto); }
+  .forecast-empty { grid-row: span 3; }
   .forecast-day {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "icon day" "icon date" "icon condition" "icon range";
@@ -58,6 +60,7 @@
   .desktop { padding-inline: 10px; }
   .current > .titlebar { gap: 6px; padding-inline: 7px; }
   .refresh { padding-inline: 6px; font-size: 14px; }
+  .forecast-grid { grid-auto-rows: minmax(166px, auto); }
   .forecast-day img { width: 50px; height: 50px; }
 }
 

@@ -15,7 +15,10 @@ const search = setupSearch(location => {
   selectionVersion += 1;
   if (!locate.disabled) locationMessage.hidden = true;
   renderList();
-  byId(`select-${location.id}`).focus();
+  const selected = byId(`select-${location.id}`);
+  const list = byId('saved-cities');
+  selected.focus({ preventScroll: true });
+  list.scrollTop += Math.max(0, selected.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom);
   loadWeather();
   return true;
 });

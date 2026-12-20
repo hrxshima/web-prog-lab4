@@ -31,33 +31,35 @@
           <h2 id="current-title"><img src="./assets/icons/screen.svg" alt=""> WEATHER.EXE</h2>
           <button id="refresh" class="refresh" type="button" disabled><img src="./assets/icons/refresh.svg" alt=""> Обновить</button>
         </div>
-        <div id="landscape" class="landscape" data-scene="clear" aria-hidden="true">
-          <div class="sky-object"></div>
-          <div class="clouds"></div>
-          <div class="terrain"></div>
-          <div class="atmosphere"></div>
-        </div>
-        <div id="reading" class="reading" hidden>
-          <div class="reading-location">
-            <h3 id="weather-city"></h3>
-            <time id="weather-date"></time>
+        <div class="scene">
+          <div id="landscape" class="landscape" data-scene="clear" aria-hidden="true">
+            <div class="sky-object"></div>
+            <div class="clouds"></div>
+            <div class="terrain"></div>
+            <div class="atmosphere"></div>
           </div>
-          <div class="reading-measure">
-            <img id="weather-icon" width="72" height="72" alt="">
-            <p id="temperature" class="temperature"><span id="temperature-value"></span><span class="temperature-unit">°С</span></p>
+          <div id="reading" class="reading" hidden>
+            <div class="reading-location">
+              <h3 id="weather-city"></h3>
+              <time id="weather-date"></time>
+            </div>
+            <div class="reading-measure">
+              <img id="weather-icon" width="72" height="72" alt="">
+              <p id="temperature" class="temperature"><span id="temperature-value"></span><span class="temperature-unit">°С</span></p>
+            </div>
+            <p id="condition"></p>
           </div>
-          <p id="condition"></p>
-        </div>
-        <div id="onboarding" class="onboarding">
-          <h3>Погода в твоём городе</h3>
-          <p>Выбери город, чтобы узнать прогноз.</p>
-          <button type="button" class="button primary" id="start-search">Найти город <span aria-hidden="true">→</span></button>
-        </div>
-        <div id="weather-overlay" class="weather-overlay" hidden>
-          <p id="overlay-title" class="overlay-title"></p>
-          <div id="progress" class="progress" aria-hidden="true"></div>
-          <p id="overlay-message"></p>
-          <button class="button" id="retry-weather" type="button" hidden>Повторить</button>
+          <div id="onboarding" class="onboarding">
+            <h3>Погода в твоём городе</h3>
+            <p>Выбери город, чтобы узнать прогноз.</p>
+            <button type="button" class="button primary" id="start-search">Найти город <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="weather-overlay" class="weather-overlay" hidden>
+            <p id="overlay-title" class="overlay-title"></p>
+            <div id="progress" class="progress" aria-hidden="true"></div>
+            <p id="overlay-message"></p>
+            <button class="button" id="retry-weather" type="button" hidden>Повторить</button>
+          </div>
         </div>
         <div class="statusbar">
           <p id="station-status" role="status"><span class="indicator"></span><span id="status-text">Ожидание выбора города</span></p>
@@ -71,10 +73,13 @@
             <h2 id="locations-title"><img src="./assets/icons/folder.svg" alt=""> Мои города</h2>
           </div>
           <div class="sidebar-body">
-            <ul id="saved-cities" class="saved-list" aria-label="Сохранённые города"></ul>
-            <p id="empty-locations" class="empty-locations">Нет сохранённых городов</p>
-            <button id="open-search" type="button" class="button primary" aria-expanded="true" aria-controls="city-form"><span aria-hidden="true">+</span> Добавить город</button>
-            <form id="city-form" class="city-form" novalidate>
+            <div class="saved-cities-slot">
+              <ul id="saved-cities" class="saved-list" aria-label="Сохранённые города"></ul>
+              <p id="empty-locations" class="empty-locations">Нет сохранённых городов</p>
+              <p id="location-message" class="location-message" role="status" hidden></p>
+            </div>
+            <button id="open-search" type="button" class="button primary" aria-expanded="false" aria-controls="city-form"><span aria-hidden="true">+</span> Добавить город</button>
+            <form id="city-form" class="city-form" novalidate hidden>
               <label for="city-input">Поиск города</label>
               <input id="city-input" class="city-input" name="city" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Например, Хельсинки" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-describedby="search-message">
               <ul id="search-results" class="search-results" role="listbox" aria-label="Найденные города" hidden></ul>
@@ -82,7 +87,6 @@
               <button type="button" class="button" id="retry-search" hidden>Повторить поиск</button>
             </form>
             <button id="locate" type="button" class="locate"><img src="./assets/icons/pin.svg" alt=""> Найти меня</button>
-            <p id="location-message" class="location-message" role="status" hidden></p>
           </div>
         </section>
 

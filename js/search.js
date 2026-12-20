@@ -9,10 +9,13 @@ export function setupSearch(onChoose) {
   const results = byId('search-results');
   const message = byId('search-message');
   const retry = byId('retry-search');
+  const start = byId('start-search');
+  const viewport = window.visualViewport;
   let suggestions = [];
   let activeIndex = -1;
   let delay;
   let request;
+  let openedByUser = false;
 
   function setMessage(text = '', type = '') {
     message.textContent = text;
@@ -54,13 +57,40 @@ export function setupSearch(onChoose) {
     retry.hidden = true;
   }
 
+  function positionForm() {
+    if (form.hidden) return;
+    const anchor = toggle.getBoundingClientRect();
+    const inset = 8;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const viewportLeft = viewport?.offsetLeft ?? 0;
+    const viewportHeight = viewport?.height ?? window.innerHeight;
+    const viewportWidth = viewport?.width ?? document.documentElement.clientWidth;
+    const height = Math.min(370, Math.max(0, viewportHeight - 2 * inset));
+    const width = Math.min(anchor.width, viewportWidth - 2 * inset);
+    const top = Math.max(viewportTop + inset,
+      Math.min(anchor.bottom + inset, viewportTop + viewportHeight - height - inset));
+    const left = Math.max(viewportLeft + inset,
+      Math.min(anchor.left, viewportLeft + viewportWidth - width - inset));
+
+    form.style.top = `${top}px`;
+    form.style.left = `${left}px`;
+    form.style.width = `${width}px`;
+    form.style.maxHeight = `${height}px`;
+    const fitsBelowAnchor = anchor.bottom >= viewportTop && anchor.bottom + inset <= top;
+    const visible = openedByUser || fitsBelowAnchor;
+    form.style.visibility = visible ? '' : 'hidden';
+    toggle.setAttribute('aria-expanded', String(visible));
+  }
+
   function open(focus = false) {
+    openedByUser = focus;
     form.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    if (focus) input.focus();
+    positionForm();
+    if (focus) input.focus({ preventScroll: true });
   }
 
   function close() {
+    openedByUser = false;
     cancelSearch();
     setMessage();
     input.value = '';
@@ -132,7 +162,11 @@ export function setupSearch(onChoose) {
   }
 
   toggle.addEventListener('click', () => open(true));
-  byId('start-search').addEventListener('click', () => open(true));
+  start.addEventListener('click', () => open(true));
+  window.addEventListener('resize', positionForm);
+  window.addEventListener('scroll', positionForm, { passive: true });
+  viewport?.addEventListener('resize', positionForm);
+  viewport?.addEventListener('scroll', positionForm, { passive: true });
   input.addEventListener('input', () => handleInput());
   input.addEventListener('focus', () => {
     if (suggestions.length && input.getAttribute('aria-invalid') !== 'true') setExpanded(true);
@@ -152,9 +186,13 @@ export function setupSearch(onChoose) {
         : (activeIndex <= 0 ? suggestions.length - 1 : activeIndex - 1);
       setActive(next);
     }
-    if (key === 'Escape' && !results.hidden) {
+    if (key === 'Escape') {
       event.preventDefault();
-      setExpanded(false);
+      if (!results.hidden) setExpanded(false);
+      else {
+        close();
+        toggle.focus({ preventScroll: true });
+      }
     }
   });
 
@@ -169,10 +207,10 @@ export function setupSearch(onChoose) {
   });
 
   form.addEventListener('focusout', event => {
-    if (event.relatedTarget && !form.contains(event.relatedTarget)) setExpanded(false);
+    if (event.relatedTarget && !form.contains(event.relatedTarget)) close();
   });
   document.addEventListener('pointerdown', event => {
-    if (!form.contains(event.target)) setExpanded(false);
+    if (!form.hidden && !form.contains(event.target) && !toggle.contains(event.target) && !start.contains(event.target)) close();
   });
 
   return { open, close };
