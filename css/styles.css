@@ -153,24 +153,44 @@ img { image-rendering: pixelated; display: block; flex-shrink: 0; }
 .saved-city:focus-visible, .remove-city:focus-visible { outline-offset: -3px; }
 .saved-city img { width: 19px; height: 19px; }
 .remove-city { font-size: 23px; border-left: 1px solid var(--line); }
-.city-form {
+html { scrollbar-gutter: stable; }
+html:has(.city-dialog[open]) { overflow: hidden; }
+.city-dialog {
   position: fixed;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  background: var(--surface);
-  border: 2px solid var(--blue);
-  box-shadow: var(--shadow);
+  inset: auto;
+  top: var(--dialog-center-y, 50%);
+  left: var(--dialog-center-x, 50%);
+  transform: translate(-50%, -50%);
+  width: min(390px, var(--dialog-width, calc(100% - 24px)));
+  max-height: var(--dialog-height, calc(100dvh - 24px));
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
   overflow: auto;
   overscroll-behavior: contain;
 }
-.city-form > :not(.search-results) { flex-shrink: 0; }
+.city-dialog::backdrop { background: #25334b55; }
+.city-dialog .titlebar { padding-block: 4px; }
+.dialog-close { min-width: 40px; min-height: 36px; padding: 0 7px; font-size: 24px; }
+.city-form { display: grid; gap: 6px; padding: 12px; }
 .city-form label { font-size: 16px; color: var(--blue-deep); }
 .city-input { width: 100%; min-height: 44px; border: 1px solid var(--blue); border-radius: 2px; padding: 8px 10px; background: #fffef8; box-shadow: inset 2px 2px 0 #19499514; }
 .city-input[aria-invalid="true"] { border-color: var(--error); }
-.search-results { list-style: none; position: relative; min-height: 56px; padding: 3px; max-height: 235px; overflow: auto; overscroll-behavior: contain; background: var(--surface); border: 2px solid var(--blue); box-shadow: var(--shadow); }
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  block-size: clamp(72px, calc(var(--dialog-height, 100dvh) - 154px), 214px);
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--blue);
+  background: var(--surface);
+}
+.search-panel > :not(.search-results) { flex-shrink: 0; }
+.search-panel > button { align-self: start; }
+.search-results { list-style: none; position: relative; min-height: 46px; flex: 1; overflow: auto; overscroll-behavior: contain; }
 .search-option { padding: 8px; min-height: 46px; cursor: pointer; overflow-wrap: anywhere; }
 .search-option:hover, .search-option[aria-selected="true"] { background: var(--pale-blue); }
 .search-option small { display: block; color: var(--muted); }

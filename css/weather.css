@@ -84,7 +84,8 @@
   position: absolute;
   z-index: 1;
   inset: 0 auto auto 0;
-  max-width: min(390px, calc(100% - 34px));
+  inline-size: min(360px, calc(100% - 40px));
+  block-size: var(--scene-card-height, 264px);
   margin: 20px;
   padding: 14px 18px;
   background: var(--surface);
@@ -92,8 +93,14 @@
   border: 2px solid var(--blue);
   box-shadow: 4px 4px 0 #12345d88;
 }
-.reading { min-width: min(250px, calc(100% - 34px)); }
 .reading h3, .onboarding h3 { font-size: 30px; line-height: 1; overflow-wrap: anywhere; }
+.reading h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  block-size: 2em;
+  overflow: hidden;
+}
 .reading time { display: block; margin-top: 5px; font-size: 16px; color: var(--muted); }
 .reading-measure { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 .temperature {
@@ -107,10 +114,9 @@
 .temperature-decimal { margin-inline: -.035em; }
 .temperature-unit { font-family: var(--font); font-size: .31em; }
 #condition { font-size: 20px; }
-.onboarding { margin-top: 28px; }
 .onboarding p { margin: 7px 0 13px; }
 .onboarding .button { display: inline-flex; gap: 15px; align-items: center; }
-.weather-overlay { min-width: min(240px, calc(100% - 34px)); }
+.weather-overlay { overflow: auto; overflow-wrap: anywhere; }
 .overlay-title { margin: -14px -18px 12px; padding: 6px 12px; background: var(--blue); color: white; }
 #overlay-message:empty { display: none; }
 #retry-weather { margin-top: 10px; }
@@ -145,7 +151,7 @@
 .current[data-state="error"] .indicator { background: var(--pink); }
 #updated { color: var(--muted); }
 
-.forecast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto); padding: 12px; gap: 10px; }
+.forecast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(220px, auto); padding: 12px; gap: 10px; }
 .forecast-empty { grid-column: 1 / -1; color: var(--muted); min-height: 128px; display: grid; align-items: center; text-align: center; padding: 10px; background: #f5f2e7; border: 1px dashed #9baac0; }
 .forecast-day { padding: 10px; background: #f6f3e7; border: 1px solid var(--line); display: grid; grid-template-rows: auto auto 70px 1fr auto; justify-items: center; text-align: center; overflow-wrap: anywhere; }
 .forecast-day:first-child { border-color: var(--blue); background: #e8eef0; }

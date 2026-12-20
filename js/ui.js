@@ -126,7 +126,8 @@ export function showStation(state, { location, weather, message } = {}) {
   landscape.dataset.scene = type.scene;
   landscape.toggleAttribute('data-night', !isDay);
 
-  byId('weather-city').textContent = locationName;
+  const city = byId('weather-city');
+  city.textContent = city.title = locationName;
   const date = byId('weather-date');
   date.dateTime = weather.date;
   date.textContent = calendarLabel(weather.date, { ...dayFormat, ...dateFormat });

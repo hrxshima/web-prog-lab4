@@ -52,7 +52,7 @@
           <div id="onboarding" class="onboarding">
             <h3>Погода в твоём городе</h3>
             <p>Выбери город, чтобы узнать прогноз.</p>
-            <button type="button" class="button primary" id="start-search">Найти город <span aria-hidden="true">→</span></button>
+            <button type="button" class="button primary" id="start-search" aria-haspopup="dialog" aria-controls="city-dialog">Найти город <span aria-hidden="true">→</span></button>
           </div>
           <div id="weather-overlay" class="weather-overlay" hidden>
             <p id="overlay-title" class="overlay-title"></p>
@@ -78,14 +78,7 @@
               <p id="empty-locations" class="empty-locations">Нет сохранённых городов</p>
               <p id="location-message" class="location-message" role="status" hidden></p>
             </div>
-            <button id="open-search" type="button" class="button primary" aria-expanded="false" aria-controls="city-form"><span aria-hidden="true">+</span> Добавить город</button>
-            <form id="city-form" class="city-form" novalidate hidden>
-              <label for="city-input">Поиск города</label>
-              <input id="city-input" class="city-input" name="city" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Например, Хельсинки" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-describedby="search-message">
-              <ul id="search-results" class="search-results" role="listbox" aria-label="Найденные города" hidden></ul>
-              <p id="search-message" class="search-message" role="status" hidden></p>
-              <button type="button" class="button" id="retry-search" hidden>Повторить поиск</button>
-            </form>
+            <button id="open-search" type="button" class="button primary" aria-haspopup="dialog" aria-controls="city-dialog"><span aria-hidden="true">+</span> Добавить город</button>
             <button id="locate" type="button" class="locate"><img src="./assets/icons/pin.svg" alt=""> Найти меня</button>
           </div>
         </section>
@@ -120,5 +113,20 @@
     </footer>
     <noscript><p class="noscript">Включи JavaScript для поиска городов и загрузки прогноза.</p></noscript>
   </main>
+  <dialog id="city-dialog" class="window city-dialog" aria-labelledby="city-dialog-title">
+    <div class="titlebar">
+      <h2 id="city-dialog-title"><img src="./assets/icons/folder.svg" alt=""> Добавить город</h2>
+      <button id="close-city-dialog" class="button dialog-close" type="button" aria-label="Закрыть поиск">×</button>
+    </div>
+    <form id="city-form" class="city-form" novalidate>
+      <label for="city-input">Поиск города</label>
+      <input id="city-input" class="city-input" name="city" type="text" role="combobox" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Например, Хельсинки" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-describedby="search-message" autofocus>
+      <div class="search-panel">
+        <p id="search-message" class="search-message" role="status">Введи название города.</p>
+        <button type="button" class="button" id="retry-search" hidden>Повторить поиск</button>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Найденные города" hidden></ul>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

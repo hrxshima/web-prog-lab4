@@ -3,19 +3,17 @@ import { locationSubtitle } from './cities.js';
 import { byId } from './ui.js';
 
 export function setupSearch(onChoose) {
+  const dialog = byId('city-dialog');
   const form = byId('city-form');
   const input = byId('city-input');
-  const toggle = byId('open-search');
   const results = byId('search-results');
   const message = byId('search-message');
   const retry = byId('retry-search');
-  const start = byId('start-search');
   const viewport = window.visualViewport;
   let suggestions = [];
   let activeIndex = -1;
   let delay;
   let request;
-  let openedByUser = false;
 
   function setMessage(text = '', type = '') {
     message.textContent = text;
@@ -57,53 +55,31 @@ export function setupSearch(onChoose) {
     retry.hidden = true;
   }
 
-  function positionForm() {
-    if (form.hidden) return;
-    const anchor = toggle.getBoundingClientRect();
-    const inset = 8;
-    const viewportTop = viewport?.offsetTop ?? 0;
-    const viewportLeft = viewport?.offsetLeft ?? 0;
-    const viewportHeight = viewport?.height ?? window.innerHeight;
-    const viewportWidth = viewport?.width ?? document.documentElement.clientWidth;
-    const height = Math.min(370, Math.max(0, viewportHeight - 2 * inset));
-    const width = Math.min(anchor.width, viewportWidth - 2 * inset);
-    const top = Math.max(viewportTop + inset,
-      Math.min(anchor.bottom + inset, viewportTop + viewportHeight - height - inset));
-    const left = Math.max(viewportLeft + inset,
-      Math.min(anchor.left, viewportLeft + viewportWidth - width - inset));
-
-    form.style.top = `${top}px`;
-    form.style.left = `${left}px`;
-    form.style.width = `${width}px`;
-    form.style.maxHeight = `${height}px`;
-    const fitsBelowAnchor = anchor.bottom >= viewportTop && anchor.bottom + inset <= top;
-    const visible = openedByUser || fitsBelowAnchor;
-    form.style.visibility = visible ? '' : 'hidden';
-    toggle.setAttribute('aria-expanded', String(visible));
+  function fitDialog() {
+    const height = viewport?.height ?? window.innerHeight;
+    const width = viewport?.width ?? document.documentElement.clientWidth;
+    dialog.style.setProperty('--dialog-center-y', `${(viewport?.offsetTop ?? 0) + height / 2}px`);
+    dialog.style.setProperty('--dialog-center-x', `${(viewport?.offsetLeft ?? 0) + width / 2}px`);
+    dialog.style.setProperty('--dialog-height', `${Math.max(0, height - 24)}px`);
+    dialog.style.setProperty('--dialog-width', `${Math.max(0, width - 24)}px`);
   }
 
-  function open(focus = false) {
-    openedByUser = focus;
-    form.hidden = false;
-    positionForm();
-    if (focus) input.focus({ preventScroll: true });
+  function open() {
+    if (dialog.open) return;
+    reset();
+    fitDialog();
+    dialog.showModal();
   }
 
-  function close() {
-    openedByUser = false;
+  function reset() {
     cancelSearch();
-    setMessage();
+    setMessage('Введи название города.');
     input.value = '';
-    toggle.setAttribute('aria-expanded', 'false');
-    form.hidden = true;
   }
 
   function choose(location) {
-    if (onChoose(location)) close();
-    else {
-      setExpanded(false);
-      setMessage('Этот город уже добавлен.', 'warning');
-    }
+    if (onChoose(location)) dialog.close();
+    else setMessage('Этот город уже добавлен.', 'warning');
   }
 
   function renderSuggestions() {
@@ -124,7 +100,7 @@ export function setupSearch(onChoose) {
       option.addEventListener('click', () => choose(location));
       return option;
     }));
-    setExpanded(document.activeElement === input);
+    setExpanded(true);
   }
 
   async function search(query) {
@@ -134,7 +110,7 @@ export function setupSearch(onChoose) {
 
     try {
       const matches = await searchCities(query, controller.signal);
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted || !dialog.open) return;
       suggestions = matches;
       if (!matches.length) setMessage('Города не найдены. Попробуй другое название.', 'warning');
       else {
@@ -142,7 +118,7 @@ export function setupSearch(onChoose) {
         setMessage(`Результатов: ${matches.length}. Выбери город из списка.`);
       }
     } catch (error) {
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted || !dialog.open) return;
       retry.hidden = false;
       setMessage(requestError(error, 'поиска городов'), 'warning');
     } finally {
@@ -161,16 +137,22 @@ export function setupSearch(onChoose) {
     }
   }
 
-  toggle.addEventListener('click', () => open(true));
-  start.addEventListener('click', () => open(true));
-  window.addEventListener('resize', positionForm);
-  window.addEventListener('scroll', positionForm, { passive: true });
-  viewport?.addEventListener('resize', positionForm);
-  viewport?.addEventListener('scroll', positionForm, { passive: true });
-  input.addEventListener('input', () => handleInput());
-  input.addEventListener('focus', () => {
-    if (suggestions.length && input.getAttribute('aria-invalid') !== 'true') setExpanded(true);
+  byId('open-search').addEventListener('click', open);
+  byId('start-search').addEventListener('click', open);
+  byId('close-city-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) reset();
   });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const { top, right, bottom, left } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+  const refit = () => { if (dialog.open) fitDialog(); };
+  window.addEventListener('resize', refit);
+  viewport?.addEventListener('resize', refit);
+  viewport?.addEventListener('scroll', refit, { passive: true });
+  input.addEventListener('input', () => handleInput());
   retry.addEventListener('click', () => {
     input.focus();
     handleInput(0);
@@ -186,14 +168,6 @@ export function setupSearch(onChoose) {
         : (activeIndex <= 0 ? suggestions.length - 1 : activeIndex - 1);
       setActive(next);
     }
-    if (key === 'Escape') {
-      event.preventDefault();
-      if (!results.hidden) setExpanded(false);
-      else {
-        close();
-        toggle.focus({ preventScroll: true });
-      }
-    }
   });
 
   form.addEventListener('submit', event => {
@@ -205,13 +179,4 @@ export function setupSearch(onChoose) {
     } else if (input.value.trim().length < 2) handleInput();
     else if (!message.textContent) setMessage('Выбери город из результатов поиска.');
   });
-
-  form.addEventListener('focusout', event => {
-    if (event.relatedTarget && !form.contains(event.relatedTarget)) close();
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!form.hidden && !form.contains(event.target) && !toggle.contains(event.target) && !start.contains(event.target)) close();
-  });
-
-  return { open, close };
 }

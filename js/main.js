@@ -10,18 +10,25 @@ const locationMessage = byId('location-message');
 let weatherRequest;
 let selectionVersion = 0;
 
-const search = setupSearch(location => {
+setupSearch(location => {
   if (!cities.add(location)) return false;
   selectionVersion += 1;
   if (!locate.disabled) locationMessage.hidden = true;
   renderList();
-  const selected = byId(`select-${location.id}`);
-  const list = byId('saved-cities');
-  selected.focus({ preventScroll: true });
-  list.scrollTop += Math.max(0, selected.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom);
+  queueMicrotask(() => focusCity(location.id));
   loadWeather();
   return true;
 });
+
+function focusCity(id) {
+  const selected = byId(`select-${id}`);
+  const list = byId('saved-cities');
+  selected.focus({ preventScroll: true });
+  const row = selected.getBoundingClientRect();
+  const viewport = list.getBoundingClientRect();
+  if (row.top < viewport.top) list.scrollTop += row.top - viewport.top;
+  else if (row.bottom > viewport.bottom) list.scrollTop += row.bottom - viewport.bottom;
+}
 
 function renderList() {
   renderLocations(cities.locations, cities.selected?.id, selectCity, removeCity);
@@ -32,7 +39,7 @@ function selectCity(id) {
   selectionVersion += 1;
   cities.select(id);
   renderList();
-  byId(`select-${id}`).focus({ preventScroll: true });
+  focusCity(id);
   loadWeather();
 }
 
@@ -43,12 +50,12 @@ function removeCity(id) {
   renderList();
   const next = cities.selected;
   if (next) {
-    byId(`select-${next.id}`).focus();
+    focusCity(next.id);
     if (wasSelected) loadWeather();
   } else {
     weatherRequest?.abort();
     showStation('idle');
-    search.open(true);
+    byId('open-search').focus({ preventScroll: true });
   }
 }
 
@@ -90,16 +97,12 @@ async function useLocation() {
     renderList();
     locationMessage.hidden = true;
     if (cities.selected !== previous) {
-      if (!previous) search.close();
       loadWeather();
     }
   } catch (error) {
     locationMessage.textContent = error.message;
     locationMessage.classList.add('warning');
-    if (!cities.selected) {
-      showStation('idle');
-      search.open();
-    }
+    if (!cities.selected) showStation('idle');
   } finally {
     locate.disabled = false;
   }
@@ -111,7 +114,6 @@ locate.addEventListener('click', useLocation);
 
 renderList();
 if (cities.selected) {
-  search.close();
   loadWeather();
 } else {
   useLocation();
