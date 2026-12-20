@@ -1,5 +1,11 @@
 import { DEVICE_ID, DEVICE_NAME, normalizeLocation } from './storage.js';
 
+const locationErrors = {
+  1: 'Доступ к геолокации запрещён. Разрешите его в настройках сайта или добавьте город вручную',
+  2: 'Не удалось определить местоположение. Город можно найти вручную.',
+  3: 'Время ожидания геолокации истекло. Попробуйте снова или добавьте город вручную.',
+};
+
 export function detectLocation() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
@@ -11,12 +17,7 @@ export function detectLocation() {
 
     function fail(error) {
       clearTimeout(deadline);
-      const reasons = {
-        1: 'Доступ к местоположению отклонён.',
-        2: 'Не удалось определить местоположение.',
-        3: 'Время ожидания геолокации истекло.',
-      };
-      reject(new Error((reasons[error?.code] ?? reasons[2]) + ' Город можно найти вручную.'));
+      reject(new Error(locationErrors[error?.code] ?? locationErrors[2]));
     }
 
     try {
@@ -27,9 +28,9 @@ export function detectLocation() {
         });
         if (location) resolve(location);
         else fail({ code: 2 });
-      }, fail, { timeout: 10_000, maximumAge: 60_000 });
+      }, fail, { timeout: 10_000, maximumAge: 0 });
     } catch (error) {
-      fail(error);
+      fail(error.name === 'SecurityError' || error.name === 'NotAllowedError' ? { code: 1 } : error);
     }
   });
 }

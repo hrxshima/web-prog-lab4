@@ -8,12 +8,13 @@ const cities = createCityList();
 const locate = byId('locate');
 const locationMessage = byId('location-message');
 let weatherRequest;
+let locationRequest;
 let selectionVersion = 0;
 
 setupSearch(location => {
   if (!cities.add(location)) return false;
   selectionVersion += 1;
-  if (!locate.disabled) locationMessage.hidden = true;
+  if (!locationRequest) locationMessage.hidden = true;
   renderList();
   queueMicrotask(() => focusCity(location.id));
   loadWeather();
@@ -82,8 +83,9 @@ async function loadWeather() {
 }
 
 async function useLocation() {
+  const request = Symbol();
+  locationRequest = request;
   const version = selectionVersion;
-  locate.disabled = true;
   locationMessage.hidden = false;
   locationMessage.classList.remove('warning');
   locationMessage.textContent = 'Определяем местоположение…';
@@ -91,6 +93,7 @@ async function useLocation() {
 
   try {
     const location = await detectLocation();
+    if (locationRequest !== request) return;
     const canSwitch = selectionVersion === version;
     const previous = cities.selected;
     cities.add(location, canSwitch);
@@ -100,11 +103,12 @@ async function useLocation() {
       loadWeather();
     }
   } catch (error) {
+    if (locationRequest !== request) return;
     locationMessage.textContent = error.message;
     locationMessage.classList.add('warning');
     if (!cities.selected) showStation('idle');
   } finally {
-    locate.disabled = false;
+    if (locationRequest === request) locationRequest = undefined;
   }
 }
 
